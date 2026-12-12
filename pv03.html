@@ -329,6 +329,30 @@ section[id],div[id="vitrine"]{scroll-margin-top:80px}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== 12/12/2026 · filtro de escolaridade antes do checkout (pop-up) ===== */
+.fOv{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,7,15,.82);backdrop-filter:blur(6px)}
+.fOv.on{display:flex}
+.fBox{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line-strong);border-radius:var(--r);padding:30px 24px 22px;box-shadow:var(--shadow)}
+.fX{position:absolute;top:8px;right:10px;width:40px;height:40px;border:none;background:none;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;border-radius:50%}
+.fX:hover{color:var(--ink)}
+.fPasso{display:none}.fPasso.on{display:block}
+.fEtapa{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+.fBox h3{margin:.45em 0 .35em;font-size:1.45rem;line-height:1.15;color:var(--ink)}
+.fBox p{color:#cdd8f2;font-size:.98rem;margin:0 0 1em}
+.fOps{display:grid;gap:10px;margin-top:6px}
+.fOp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:600 1.02rem 'Hanken Grotesk',sans-serif;color:var(--ink);background:rgba(255,255,255,.03);border:1.5px solid var(--line-strong);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.fOp:hover,.fOp:focus-visible{border-color:var(--gold);background:rgba(246,166,35,.07);outline:none}
+.fOp .l{flex:none;width:28px;height:28px;display:grid;place-items:center;border:1.5px solid var(--line-strong);border-radius:8px;font:700 .8rem 'JetBrains Mono',monospace;color:var(--gold-soft)}
+.fCampo{display:block;margin-bottom:12px}
+.fCampo span{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+.fCampo input{width:100%;font:500 1.05rem 'Hanken Grotesk',sans-serif;color:var(--ink);background:rgba(0,0,0,.25);border:1.5px solid var(--line-strong);border-radius:12px;padding:13px 14px;outline:none}
+.fCampo input:focus{border-color:var(--gold)}
+.fCampo input.err{border-color:var(--red)}
+.fBox .btn{width:100%;margin-top:6px}
+.fBox .btn[disabled]{opacity:.7;cursor:wait}
+.fSeg{margin-top:10px;text-align:center;font-size:.8rem;color:var(--muted)}
+.fVolta{display:block;margin:12px auto 0;background:none;border:none;color:var(--muted);font:500 .88rem 'Hanken Grotesk',sans-serif;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -527,7 +551,7 @@ section[id],div[id="vitrine"]{scroll-margin-top:80px}
       <div class="price-old">Só em materiais: <s>R$ 370,00</s></div>
       <div class="price"><span class="rs">R$</span>19<span class="cents">,90</span></div>
       <div class="price-sub">pagamento único · aula ao vivo hoje</div>
-      <a href="https://pay.hub.la/sPZoheN2QGCFXAsdLG4J" data-checkout onclick="if(window.fbq)fbq('track','InitiateCheckout',{content_name:'pv03-oferta'});" class="btn btn-primary btn-lg">GARANTIR MEU INGRESSO — R$ 19,90 →</a>
+      <a href="https://pay.hub.la/sPZoheN2QGCFXAsdLG4J" data-checkout data-pos="pv03-oferta" class="btn btn-primary btn-lg">GARANTIR MEU INGRESSO — R$ 19,90 →</a>
       <div class="pay-note">🔒 Compra 100% segura · Garantia de 7 dias</div>
       <div class="pay-note" style="margin-top:6px">🎁 Os materiais são liberados para quem assistir à aula ao vivo até o final.</div>
     </div>
@@ -565,7 +589,7 @@ section[id],div[id="vitrine"]{scroll-margin-top:80px}
     <div style="margin:18px auto 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.5rem,4.6vw,2.4rem);color:var(--ink);text-transform:capitalize">📅 <span class="js-hoje">hoje</span></div>
     <h2>Até 13 mil vagas <span class="kicker-gold">previstas</span> na PRF.<br>Não espere o edital sair para começar.</h2>
     <p style="color:#cdd8f2;font-size:1.15rem;margin:1em auto 2em;max-width:600px">Quem se prepara antes, chega na frente. É uma aula que pode mudar a sua rota — por menos que um lanche.</p>
-    <a href="https://pay.hub.la/sPZoheN2QGCFXAsdLG4J" data-checkout onclick="if(window.fbq)fbq('track','InitiateCheckout',{content_name:'pv03-final'});" class="btn btn-primary btn-lg">QUERO MINHA VAGA — R$ 19,90 →</a>
+    <a href="https://pay.hub.la/sPZoheN2QGCFXAsdLG4J" data-checkout data-pos="pv03-final" class="btn btn-primary btn-lg">QUERO MINHA VAGA — R$ 19,90 →</a>
     <p style="color:var(--muted);font-size:.86rem;margin-top:1em">Aula ao vivo hoje · Garantia de 7 dias</p>
   </div>
 </section>
@@ -574,7 +598,7 @@ section[id],div[id="vitrine"]{scroll-margin-top:80px}
   <div class="wrap">
     <div class="foot-top">
       <div class="brand"><img width="640" height="257" class="brand-logo" src="assets/logo-h.png" alt="Profissão PRF — Sou Concurseiro e Vou Passar"></div>
-      <a href="https://pay.hub.la/sPZoheN2QGCFXAsdLG4J" data-checkout onclick="if(window.fbq)fbq('track','InitiateCheckout',{content_name:'pv03-rodape'});" class="btn btn-blue">Garantir meu ingresso</a>
+      <a href="https://pay.hub.la/sPZoheN2QGCFXAsdLG4J" data-checkout data-pos="pv03-rodape" class="btn btn-blue">Garantir meu ingresso</a>
     </div>
     <p class="foot-legal">Copyright © 2026 Sou Concurseiro e Vou Passar · Todos os direitos reservados · CNPJ: 21.894.883/0001-09. O número de até 13 mil vagas refere-se a uma <b>previsão/estimativa</b> de um novo concurso da PRF já <b>solicitado</b> — não há edital publicado nem garantia de vagas. Esta aula não tem vínculo com a Polícia Rodoviária Federal nem com qualquer banca organizadora. Os resultados dependem do empenho e da dedicação individual de cada participante. Não há garantia de aprovação.</p>
   </div>
@@ -594,6 +618,96 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const curto=new Intl.DateTimeFormat('pt-BR',{timeZone:tz,day:'2-digit',month:'2-digit'}).format(agora);
   document.querySelectorAll('.js-hoje').forEach(el=>el.textContent=longo);
   document.querySelectorAll('.js-hoje-curto').forEach(el=>el.textContent=curto);
+})();
+</script>
+
+
+<!-- ===== 12/12/2026 · filtro de escolaridade antes do checkout (ordem do Fábio) =====
+  Botão de compra → pop-up. Passo 1: escolaridade. Ensino médio → página da graduação em Segurança Pública
+  (a PRF exige superior); superior completo, cursando ou pós → passo 2 (nome, e-mail, WhatsApp) → checkout
+  da Hubla já preenchido. Assim só quem tem superior chega à compra, e a compra que vai para a Meta fica limpa.
+  Meta (pixel 297518201669282): QualificadoSuperior / EscolaridadeMedio (personalizados) e InitiateCheckout só no envio.
+  Quem marca ensino médio fica marcado no aparelho (localStorage prf_ingresso_escolaridade): fechar e clicar de novo reabre na graduação.
+  ?teste=1 mostra para onde iria, sem disparar evento, sem marcar o aparelho e sem abrir o checkout. -->
+<div class="fOv" id="fOv" role="dialog" aria-modal="true" aria-labelledby="fTit1">
+  <div class="fBox">
+    <button type="button" class="fX" id="fX" aria-label="Fechar">&times;</button>
+    <div class="fPasso on" id="fP1">
+      <span class="fEtapa">Passo 1 de 2</span>
+      <h3 id="fTit1">Qual é a sua formação hoje?</h3>
+      <p>A PRF exige ensino superior em qualquer área. Responda para seguirmos com a sua vaga.</p>
+      <div class="fOps" role="radiogroup" aria-label="Sua formação">
+        <button type="button" class="fOp" data-esc="medio"><span class="l">A</span>Ensino médio</button>
+        <button type="button" class="fOp" data-esc="cursando"><span class="l">B</span>Cursando faculdade</button>
+        <button type="button" class="fOp" data-esc="superior"><span class="l">C</span>Superior completo</button>
+        <button type="button" class="fOp" data-esc="pos"><span class="l">D</span>Pós-graduação ou mais</button>
+      </div>
+    </div>
+    <div class="fPasso" id="fP2">
+      <span class="fEtapa">Passo 2 de 2</span>
+      <h3>Para onde enviamos o seu acesso?</h3>
+      <p>O link da aula chega no seu WhatsApp logo depois do pagamento.</p>
+      <form id="fForm" novalidate>
+        <label class="fCampo"><span>Nome completo</span><input id="fNome" type="text" autocomplete="name" required></label>
+        <label class="fCampo"><span>E-mail</span><input id="fEmail" type="email" autocomplete="email" inputmode="email" required></label>
+        <label class="fCampo"><span>WhatsApp com DDD</span><input id="fWhats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required></label>
+        <button type="submit" class="btn btn-primary" id="fBtn">Continuar para o pagamento →</button>
+      </form>
+      <div class="fSeg">🔒 Seus dados ficam só com a nossa equipe.</div>
+      <button type="button" class="fVolta" data-volta="1">Voltar</button>
+    </div>
+    <div class="fPasso" id="fPM">
+      <span class="fEtapa">Antes de seguir</span>
+      <h3>Seu primeiro passo é a graduação</h3>
+      <p>Vamos ser diretos: a PRF exige <b>ensino superior</b> para tomar posse. Pelo que você respondeu, essa etapa ainda está à sua frente, e ela pode começar agora.</p>
+      <p>A graduação em Segurança Pública é EAD e já te coloca no caminho das carreiras policiais.</p>
+      <a class="btn btn-primary" id="fGrad" href="https://revolucaodoestudo.com.br/graduacao-seguranca-publica/?de=profissao-prf">Conhecer a graduação →</a>    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), TESTE = q.get('teste') === '1';
+  var ov = document.getElementById('fOv'), destino = '', pos = '', esc = '';
+  function ev(nome, dados){ if (TESTE) { (window.__eventos = window.__eventos || []).push(nome); return; } try { if (window.fbq) fbq(nome === 'InitiateCheckout' ? 'track' : 'trackCustom', nome, dados || {}); } catch(e){} }
+  function passo(id){ ['fP1','fP2','fPM'].forEach(function(x){ document.getElementById(x).classList.toggle('on', x === id); }); }
+  var TRAVA = 'prf_ingresso_escolaridade';   // quem marcou ensino médio fica marcado neste aparelho: o pop-up reabre direto na graduação
+  function travado(){ try { return localStorage.getItem(TRAVA) === 'medio'; } catch(e){ return false; } }
+  function abrir(href, p){ destino = href; pos = p || ''; passo(travado() ? 'fPM' : 'fP1'); ov.classList.add('on'); document.body.style.overflow = 'hidden'; setTimeout(function(){ var f = ov.querySelector('.fPasso.on .fOp, .fPasso.on .btn'); if (f) f.focus(); }, 60); }
+  function fechar(){ ov.classList.remove('on'); document.body.style.overflow = ''; var b = document.getElementById('fBtn'); b.disabled = false; b.textContent = 'Continuar para o pagamento →'; }
+  [].slice.call(document.querySelectorAll('a[data-checkout]')).forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); abrir(a.href, a.dataset.pos); });   // a.href já vem com UTM/sck do script da Hubla
+  });
+  document.getElementById('fX').onclick = fechar;
+  ov.addEventListener('click', function(e){ if (e.target === ov) fechar(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ov.classList.contains('on')) fechar(); });
+  [].slice.call(ov.querySelectorAll('[data-volta]')).forEach(function(b){ b.onclick = function(){ passo('fP1'); }; });
+  [].slice.call(ov.querySelectorAll('.fOp')).forEach(function(b){
+    b.onclick = function(){
+      esc = b.dataset.esc;
+      if (esc === 'medio') { if (!TESTE) { try { localStorage.setItem(TRAVA, 'medio'); } catch(e){} } ev('EscolaridadeMedio', { origem: 'pv03' }); passo('fPM'); return; }
+      ev('QualificadoSuperior', { escolaridade: esc, origem: 'pv03' });
+      passo('fP2'); setTimeout(function(){ document.getElementById('fNome').focus(); }, 60);
+    };
+  });
+  var w = document.getElementById('fWhats');
+  w.addEventListener('input', function(){ var d = w.value.replace(/\D/g,'').slice(0,11); w.value = d.length > 6 ? '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0,2) + ') ' + d.slice(2) : d; });
+  document.getElementById('fForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = document.getElementById('fNome'), em = document.getElementById('fEmail'), b = document.getElementById('fBtn'), ok = true;
+    [n, em, w].forEach(function(x){ x.classList.remove('err'); });
+    if (n.value.trim().split(/\s+/).length < 2) { n.classList.add('err'); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { em.classList.add('err'); ok = false; }
+    var d = w.value.replace(/\D/g,''); if (d.length < 10 || d.length > 11) { w.classList.add('err'); ok = false; }
+    if (!ok) { (ov.querySelector('input.err') || n).focus(); return; }
+    var url = new URL(destino);
+    url.searchParams.set('name', n.value.trim());
+    url.searchParams.set('email', em.value.trim().toLowerCase());
+    url.searchParams.set('phone', '55' + d);
+    ev('InitiateCheckout', { content_name: pos || 'pv03', value: 19.90, currency: 'BRL' });
+    if (TESTE) { b.textContent = 'TESTE: nada enviado'; window.__teste = { escolaridade: esc, destino: url.toString() }; return; }
+    b.disabled = true; b.textContent = 'Abrindo o pagamento…';
+    setTimeout(function(){ location.href = url.toString(); }, 250);
+  });
 })();
 </script>
 
